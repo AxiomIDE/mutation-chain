@@ -1,0 +1,34 @@
+name: axiom-official/mutation-chain
+version: 0.1.0
+language: python
+description: |
+    Agent-tool-loop slice 1 — multi-hop fork-chain probe (PLAN.md slice 1).
+
+    Holds ChainHead, a mutation_capable seed node. On first run ChainHead
+    emits a MutationBatch that adds axiom-official/mutation-demo's AddNode +
+    the edge ChainHead→AddNode. The forked child then dispatches AddNode,
+    which ITSELF emits a MutationBatch adding axiom-official/identity-demo's
+    Identity — a fork OF a fork. This proves a forked child execution can
+    mutate again (fork-per-turn's core assumption) and that the live-lineage
+    canvas renders a multi-hop fork chain (ChainHead → AddNode → Identity).
+author: Axiom Official
+license: MIT
+tags:
+    - demo
+    - mutation
+    - agent-tool-loop
+nodes:
+    - name: ChainHead
+      description: |
+        Seed-flow bootstrap for the multi-hop chain. Emits the MutationBatch
+        that splices mutation-demo's AddNode into the running graph. AddNode
+        then forks again to add Identity. Runs exactly once per top-level
+        invocation (ADR-051 resume-from-emitter).
+      input: Pulse
+      output: Pulse
+      mutation_capable: true
+imports:
+    - package: axiom-official/mutation-demo-messages
+      version: 0.1.0
+      messages:
+        - Pulse
